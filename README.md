@@ -54,7 +54,7 @@
 | Tiga Bulan | 90 hari | Rp650.000 | Rp900.000 |
 | Tahunan | 365 hari | Rp2.200.000 | Rp3.000.000 |
 
-> Harga diatur di `database/FIX_PEMBAYARAN_MIGRATION.sql` dan dapat diubah sesuai kebijakan gym.
+> Harga tersimpan di tabel `membership_package_prices` dan dapat diubah sesuai kebijakan gym.
 
 </details>
 
@@ -142,9 +142,9 @@ flowchart LR
 ```
 FITZONE_GYM/
 ├── database/
-│   ├── db_fitzone.sql                 # Skema database utama
-│   ├── FIX_PEMBAYARAN_MIGRATION.sql   # Tabel harga paket REGULAR/VIP
-│   └── MIGRASI_NONAKTIF_ANGGOTA.sql   # Menambah status NONAKTIF
+│   ├── db_fitzone.sql                 # Struktur tabel + data dummy (import ini saja)
+│   ├── FIX_PEMBAYARAN_MIGRATION.sql   # Riwayat: tabel harga paket REGULAR/VIP
+│   └── MIGRASI_NONAKTIF_ANGGOTA.sql   # Riwayat: menambah status NONAKTIF
 ├── docs/screenshots/                  # Screenshot untuk README
 ├── lib/
 │   └── mysql-connector-j-26.10.0.jar  # Driver JDBC MySQL
@@ -311,29 +311,22 @@ erDiagram
 
 1. Jalankan **Apache** dan **MySQL** di XAMPP.
 2. Buka **phpMyAdmin** di `http://localhost/phpmyadmin`.
-3. Import file berikut secara berurutan:
-   1. `database/db_fitzone.sql`
-   2. `database/MIGRASI_NONAKTIF_ANGGOTA.sql`
-4. Isi data awal paket dan trainer:
+3. Klik tab **Import**, pilih file **`database/db_fitzone.sql`**, lalu klik **Go**.
 
-```sql
-USE db_fitzone;
-INSERT INTO membership_packages (nama_paket, durasi_hari, harga, deskripsi) VALUES
- ('Harian', 1, 30000, 'Akses gym 1 hari'),
- ('Mingguan', 7, 100000, 'Akses gym 7 hari'),
- ('Bulanan', 30, 250000, 'Akses gym 30 hari'),
- ('Tiga Bulan', 90, 650000, 'Akses gym 90 hari'),
- ('Tahunan', 365, 2200000, 'Akses gym 365 hari');
+File ini otomatis membuat database `db_fitzone` lengkap dengan seluruh tabel **dan data dummy** untuk pengujian:
 
-INSERT INTO trainers (nama_trainer, spesialisasi, nomor_hp, tarif_sesi) VALUES
- ('Coach Andi', 'Strength Training', '081234567890', 150000),
- ('Coach Sari', 'Cardio & Fat Loss', '081298765432', 125000);
-```
+| Tabel | Jumlah data |
+|---|:-:|
+| `membership_packages` | 5 |
+| `membership_package_prices` | 5 |
+| `trainers` | 4 |
+| `members` | 20 |
+| `bookings` | 14 |
+| `payments` | 24 |
+| `attendance` | 28 |
 
-5. Import `database/FIX_PEMBAYARAN_MIGRATION.sql` agar harga REGULAR/VIP terisi.
-
-> [!IMPORTANT]
-> `FIX_PEMBAYARAN_MIGRATION.sql` harus dijalankan **setelah** data paket diisi. Jika tidak, tabel harga akan kosong.
+> [!NOTE]
+> `MIGRASI_NONAKTIF_ANGGOTA.sql` dan `FIX_PEMBAYARAN_MIGRATION.sql` adalah riwayat perubahan skema. Isinya sudah termasuk di `db_fitzone.sql`, jadi **tidak perlu dijalankan lagi**.
 
 </details>
 
@@ -383,7 +376,7 @@ java -cp "bin;lib/*" Main
 | `MySQL Connector/J belum terbaca` | Pastikan file `.jar` ada di folder `lib/`, lalu reload VS Code. |
 | `Communications link failure` | MySQL di XAMPP belum berjalan. Klik **Start** pada MySQL. |
 | `Unknown database 'db_fitzone'` | Import `database/db_fitzone.sql` terlebih dahulu. |
-| Pilihan paket kosong | Isi tabel `membership_packages` (lihat langkah 1). |
+| Pilihan paket kosong | Import ulang `database/db_fitzone.sql`. |
 | Gambar tidak muncul | Pastikan folder `assets` ikut tersalin ke `bin/`. |
 
 </details>
