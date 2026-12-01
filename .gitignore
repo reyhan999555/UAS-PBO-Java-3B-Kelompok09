@@ -1,0 +1,14 @@
+# Hasil kompilasi
+bin/
+build/
+*.class
+
+# File sementara Office dan dokumen pribadi di luar proyek
+~$*
+Tugas MPB*.docx
+
+# File sistem / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

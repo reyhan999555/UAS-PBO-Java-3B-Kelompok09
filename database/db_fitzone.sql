@@ -1,0 +1,48 @@
+CREATE DATABASE IF NOT EXISTS db_fitzone CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE db_fitzone;
+CREATE TABLE IF NOT EXISTS membership_packages (
+ package_id INT AUTO_INCREMENT PRIMARY KEY, nama_paket VARCHAR(50) NOT NULL,
+ durasi_hari INT NOT NULL, harga DECIMAL(12,2) NOT NULL, deskripsi VARCHAR(255),
+ is_active TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS trainers (
+ trainer_id INT AUTO_INCREMENT PRIMARY KEY, nama_trainer VARCHAR(100) NOT NULL,
+ spesialisasi VARCHAR(100), nomor_hp VARCHAR(20), tarif_sesi DECIMAL(12,2) NOT NULL,
+ status ENUM('AKTIF','NONAKTIF') DEFAULT 'AKTIF'
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS members (
+ member_id INT AUTO_INCREMENT PRIMARY KEY, kode_member VARCHAR(20) NOT NULL UNIQUE,
+ nama_member VARCHAR(100) NOT NULL, jenis_kelamin ENUM('Laki-laki','Perempuan') NOT NULL,
+ nomor_hp VARCHAR(20) NOT NULL, alamat VARCHAR(255) NOT NULL,
+ tipe_member ENUM('REGULAR','VIP') NOT NULL, package_id INT NOT NULL,
+ tanggal_daftar DATE NOT NULL, tanggal_mulai DATE NOT NULL, tanggal_berakhir DATE NOT NULL,
+ status_membership ENUM('AKTIF','EXPIRED','FROZEN','NONAKTIF') NOT NULL DEFAULT 'AKTIF',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_member_package FOREIGN KEY(package_id) REFERENCES membership_packages(package_id)
+ ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS bookings (
+ booking_id INT AUTO_INCREMENT PRIMARY KEY, member_id INT NOT NULL, trainer_id INT NOT NULL,
+ tanggal_booking DATE NOT NULL, jam_mulai TIME NOT NULL, durasi_menit INT NOT NULL,
+ total_biaya DECIMAL(12,2) NOT NULL,
+ status_booking ENUM('PENDING','DIKONFIRMASI','SELESAI','DIBATALKAN') NOT NULL DEFAULT 'PENDING',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(member_id) REFERENCES members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+ FOREIGN KEY(trainer_id) REFERENCES trainers(trainer_id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS payments (
+ payment_id INT AUTO_INCREMENT PRIMARY KEY, kode_transaksi VARCHAR(40) NOT NULL UNIQUE,
+ member_id INT NOT NULL, booking_id INT NULL,
+ jenis_pembayaran ENUM('MEMBERSHIP','TRAINER') NOT NULL,
+ jumlah_bayar DECIMAL(12,2) NOT NULL,
+ metode_pembayaran ENUM('TUNAI','TRANSFER') NOT NULL,
+ tanggal_bayar DATE NOT NULL,
+ status_pembayaran ENUM('LUNAS','BELUM_LUNAS') NOT NULL DEFAULT 'BELUM_LUNAS',
+ FOREIGN KEY(member_id) REFERENCES members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+ FOREIGN KEY(booking_id) REFERENCES bookings(booking_id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS attendance (
+ attendance_id INT AUTO_INCREMENT PRIMARY KEY, member_id INT NOT NULL,
+ tanggal DATE NOT NULL, jam_checkin TIME NOT NULL, jam_checkout TIME NULL, keterangan VARCHAR(100),
+ FOREIGN KEY(member_id) REFERENCES members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
