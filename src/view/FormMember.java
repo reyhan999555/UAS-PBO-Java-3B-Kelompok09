@@ -379,11 +379,19 @@ public class FormMember extends JPanel {
             return;
         }
         int r = table.convertRowIndexToModel(table.getSelectedRow());
-        nama.setText(String.valueOf(tm.getValueAt(r, 2)));
-        gender.setSelectedItem(tm.getValueAt(r, 3));
-        hp.setText(String.valueOf(tm.getValueAt(r, 4)));
-        alamat.setText(String.valueOf(tm.getValueAt(r, 5)));
-        tipe.setSelectedItem(tm.getValueAt(r, 6));
+        // Indeks kolom model: 3 Nama, 4 Gender, 5 HP, 6 Alamat, 7 Tipe, 8 Paket.
+        nama.setText(String.valueOf(tm.getValueAt(r, 3)));
+        gender.setSelectedItem(tm.getValueAt(r, 4));
+        hp.setText(String.valueOf(tm.getValueAt(r, 5)));
+        alamat.setText(String.valueOf(tm.getValueAt(r, 6)));
+        tipe.setSelectedItem(tm.getValueAt(r, 7));
+        String namaPaket = String.valueOf(tm.getValueAt(r, 8));
+        for (int i = 0; i < paket.getItemCount(); i++) {
+            if (paket.getItemAt(i).getNamaPaket().equals(namaPaket)) {
+                paket.setSelectedIndex(i);
+                break;
+            }
+        }
         tabs.setSelectedIndex(1);
 
         JButton save = findButton("Simpan Anggota");

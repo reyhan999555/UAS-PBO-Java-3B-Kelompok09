@@ -145,7 +145,13 @@ FITZONE_GYM/
 │   ├── db_fitzone.sql                 # Struktur tabel + data dummy (import ini saja)
 │   ├── FIX_PEMBAYARAN_MIGRATION.sql   # Riwayat: tabel harga paket REGULAR/VIP
 │   └── MIGRASI_NONAKTIF_ANGGOTA.sql   # Riwayat: menambah status NONAKTIF
-├── docs/screenshots/                  # Screenshot untuk README
+├── docs/
+│   ├── Laporan_UAS_PBO_FITZONE_GYM_Kelas3B.pdf   # Laporan akhir
+│   ├── Laporan_UAS_PBO_FITZONE_GYM_Kelas3B.docx  # Versi Word (bisa diedit)
+│   ├── class-diagram.jpg              # Class diagram
+│   ├── images/                        # Gambar kode, GUI, dan bukti pengujian
+│   └── screenshots/                   # Screenshot untuk README
+├── release/FitzoneGym.jar             # Aplikasi siap jalan
 ├── lib/
 │   └── mysql-connector-j-26.10.0.jar  # Driver JDBC MySQL
 └── src/
@@ -380,6 +386,14 @@ java -cp "bin;lib/*" Main
 | Gambar tidak muncul | Pastikan folder `assets` ikut tersalin ke `bin/`. |
 
 </details>
+
+---
+
+## 📄 Laporan & Pengujian
+
+- 📘 **Laporan akhir:** [docs/Laporan_UAS_PBO_FITZONE_GYM_Kelas3B.pdf](docs/Laporan_UAS_PBO_FITZONE_GYM_Kelas3B.pdf)
+- 🧭 **Class diagram:** [docs/class-diagram.jpg](docs/class-diagram.jpg)
+- ✅ **Black-Box Testing:** 21 skenario CRUD (Login, Anggota, Booking, Pembayaran, Presensi). **21/21 berhasil.** Bukti screenshot ada di `docs/images/testing/`.
 
 ---
 
