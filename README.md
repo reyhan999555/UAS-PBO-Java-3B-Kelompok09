@@ -15,7 +15,9 @@
 ![Status](https://img.shields.io/badge/status-selesai-C6F54B?style=flat-square)
 ![Tugas](https://img.shields.io/badge/UAS-Pemrograman%20Berorientasi%20Objek-1E2A3A?style=flat-square)
 
-**[Fitur](#-fitur)** • **[Tampilan](#-tampilan-aplikasi)** • **[Arsitektur](#-arsitektur)** • **[OOP](#-penerapan-konsep-oop)** • **[Database](#-database)** • **[Instalasi](#-cara-menjalankan)** • **[Login](#-akun-login)**
+**Kelas 3B** • Bunga Aulia Raya • Reyhan Sulaiman • Khalid Abdulmalik
+
+**[Kelompok](#-identitas-kelompok)** • **[Fitur](#-fitur)** • **[Tampilan](#-tampilan-aplikasi)** • **[Arsitektur](#-arsitektur)** • **[OOP](#-penerapan-konsep-oop)** • **[Database](#-database)** • **[Instalasi](#-cara-menjalankan)** • **[Login](#-akun-login)**
 
 <br>
 
@@ -396,15 +398,21 @@ java -cp "bin;lib/*" Main
 
 ---
 
-## 👤 Identitas
+## 👥 Identitas Kelompok
+
+| No | Nama | NIM |
+|:-:|---|:-:|
+| 1 | Bunga Aulia Raya | 2510631250017 |
+| 2 | Reyhan Sulaiman | 2510631250044 |
+| 3 | Khalid Abdulmalik | 2510631250065 |
 
 | | |
 |---|---|
-| **Nama** | _isi nama Anda_ |
-| **NIM** | _isi NIM Anda_ |
-| **Kelas** | _isi kelas Anda_ |
-| **Mata Kuliah** | Pemrograman Berorientasi Objek |
-| **Dosen Pengampu** | _isi nama dosen_ |
+| **Kelas** | 3B |
+| **Tema** | Sistem Keanggotaan & Booking Gym / Fitness Center |
+| **Mata Kuliah** | Pemrograman Berorientasi Objek (SYS61516) |
+| **Program Studi** | S1 Sistem Informasi |
+| **Dosen Pengampu** | Taufik Ridwan, M.T. |
 
 <div align="center">
 
