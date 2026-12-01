@@ -4,7 +4,7 @@
 
 ### Membership & Booking System
 
-**Aplikasi desktop untuk mengelola anggota, booking personal trainer, pembayaran, dan presensi gym.**
+**Aplikasi desktop untuk mengelola data anggota, booking personal trainer, pembayaran, dan presensi gym.**
 
 ![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Swing](https://img.shields.io/badge/GUI-Java%20Swing-5382A1?style=for-the-badge&logo=java&logoColor=white)
