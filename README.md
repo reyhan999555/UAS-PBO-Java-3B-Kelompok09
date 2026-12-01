@@ -15,7 +15,7 @@
 ![Status](https://img.shields.io/badge/status-selesai-C6F54B?style=flat-square)
 ![Tugas](https://img.shields.io/badge/UAS-Pemrograman%20Berorientasi%20Objek-1E2A3A?style=flat-square)
 
-**Kelas 3B SI** • Bunga Aulia Raya • Reyhan Sulaiman • Khalid Abdulmalik
+**Kelas 3B Sistem Informasi** • Bunga Aulia Raya • Reyhan Sulaiman • Khalid Abdulmalik
 
 **[Kelompok](#-identitas-kelompok)** • **[Fitur](#-fitur)** • **[Tampilan](#-tampilan-aplikasi)** • **[Arsitektur](#-arsitektur)** • **[OOP](#-penerapan-konsep-oop)** • **[Database](#-database)** • **[Instalasi](#-cara-menjalankan)** • **[Login](#-akun-login)**
 
